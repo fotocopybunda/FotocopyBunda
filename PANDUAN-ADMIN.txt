@@ -1,0 +1,15 @@
+LANGKAH WAJIB SEBELUM DIPAKAI (keamanan admin)
+
+1. Buka Firebase Console > Firestore Database > Rules.
+2. Hapus isi lama, tempel seluruh isi file firestore.rules, lalu klik Publish.
+   Tanpa langkah ini, halaman admin hanya terlindungi di tampilan (mudah dilewati).
+3. Pastikan akun admin sudah punya dokumen users/{UID} dengan field role = "admin".
+4. Firebase Console > Authentication > Settings > Authorized domains:
+   isi hanya domain website kamu.
+5. Uji di tab Rules Playground: baca users/xxx tanpa login harus DITOLAK,
+   tulis config/prices tanpa login harus DITOLAK.
+
+CATATAN
+- Statistik: setiap halaman dihitung sekali per tab per sesi. Pengunjung unik dihitung per browser per hari.
+- Harga: ubah di Admin > Harga, lalu Simpan. Toko membaca harga terbaru otomatis.
+- Sesi admin berakhir otomatis setelah 30 menit tanpa aktivitas.

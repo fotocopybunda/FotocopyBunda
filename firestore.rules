@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Role admin hanya bisa diatur lewat Firebase Console (klien tidak boleh menulis)
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Foto contoh: semua orang boleh lihat, hanya admin yang boleh upload/hapus
+    match /contoh/{id} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['kategori', 'imageBase64', 'createdAt'])
+        && request.resource.data.imageBase64 is string
+        && request.resource.data.imageBase64.size() < 900000;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Harga: semua orang boleh baca, hanya admin yang boleh ubah
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Statistik pengunjung: pengunjung hanya boleh menambah hitungan +1, hanya admin yang boleh membaca
+    match /stats/{docId} {
+      allow read: if isAdmin();
+      allow create, update: if statOk();
+      allow delete: if false;
+    }
+
+    function statOk() {
+      let n = request.resource.data;
+      return n.keys().hasOnly(['date', 'views', 'visitors', 'pages'])
+        && n.views is int && n.visitors is int
+        && (resource == null
+            ? (n.views == 1 && n.visitors <= 1)
+            : (n.views == resource.data.views + 1
+               && n.visitors >= resource.data.visitors
+               && n.visitors <= resource.data.visitors + 1));
+    }
+  }
+}

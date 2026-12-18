@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fotocopy Bunda</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="store.css">
+</head>
+
+<body class="gst">
+
+<!-- =========================
+     LOGIN MODAL
+========================= -->
+<div class="login-overlay" id="loginOverlay"><div class="login-box"><button type="button" class="lg-x" onclick="closeLogin()" aria-label="Tutup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="lg-head"><h2>Login</h2><p>Masuk untuk mengelola layanan</p></div><form class="lg-form" onsubmit="event.preventDefault();loginUser()"><label class="lg-f"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><input type="email" id="email" placeholder="Email" autocomplete="username" required></label><label class="lg-f"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><input type="password" id="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="lg-eye" aria-label="Lihat password"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label><div class="lg-msg" id="loginMsg" role="alert"></div><button type="submit" class="lg-btn" id="loginBtn">Masuk</button></form></div></div>
+
+<!-- =========================
+     TOP BAR
+========================= -->
+<header class="ad-head gt-head"><div class="ad-bar"><a class="ad-brand" href="index.html"><img src="asset/logo-sm.png" alt="Fotocopy Bunda"><span>Guest</span></a><div class="ad-actions"><button type="button" class="ad-ic" onclick="openLogin()" aria-label="Login"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><em>Login</em></button></div></div><nav class="ad-tabs" aria-label="Menu utama"><a href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Beranda</a><a href="layanan.html" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Layanan</a><a href="layanan.html#pesan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pesan</a><a href="index.html#estimator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg>Hitung Biaya</a><a href="index.html#tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Tools PDF</a><a href="index.html#kontak"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Kontak</a></nav></header>
+
+<section class="hero">
+
+  <h1>Layanan Fotocopy Bunda</h1>
+
+  <p>
+    Kami menyediakan berbagai layanan untuk anda , anda bisa melihat apa saja layanan dari kami.
+  </p>
+
+
+</section>
+<!-- LAYANAN -->
+<section id="layanan" class="services"><div class="toolbar"><input id="svcSearch" type="search" placeholder="Cari layanan (jilid, scan, laminating...)"><select id="svcSort"><option value="def">Urutkan: Default</option><option value="cheap">Harga termurah</option></select><div class="chips"><button class="chip on" data-f="all">Semua</button><button class="chip" data-f="cetak">Cetak &amp; Copy</button><button class="chip" data-f="scan">Scan</button><button class="chip" data-f="finishing">Jilid &amp; Laminating</button><button class="chip" data-f="foto">Foto</button></div></div><div class="service-list"><article class="card" data-name="Fotocopy / Printcopy" data-cat="cetak" data-min="300" data-keys="fotocopy print copy hitam putih"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg></div><div class="card-body"><h3>Fotocopy / Printcopy</h3><p>Layanan cepat, rapi, dan hemat untuk semua kebutuhan dokumen.</p><div class="price"><small>mulai dari</small>Rp 300<span>/lembar</span></div><div class="card-btns"><a href="global/printcopy.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Fotocopy / Printcopy">Pesan</button></div></div></article><article class="card" data-name="Print Warna" data-cat="cetak" data-min="450" data-keys="print warna tinta poster tugas"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></div><div class="card-body"><h3>Print Warna</h3><p>Hasil cetak warna tajam, cocok untuk tugas, poster, dan dokumen penting.</p><div class="price"><small>mulai dari</small>Rp 450<span>/lembar</span></div><div class="card-btns"><a href="global/printwarna.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Print Warna">Pesan</button></div></div></article><article class="card" data-name="Fotocopy Warna" data-cat="cetak" data-min="1500" data-keys="fotocopy warna gandakan"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div><div class="card-body"><h3>Fotocopy Warna</h3><p>Hasil cetak warna tajam untuk menggandakan dokumen penting.</p><div class="price"><small>mulai dari</small>Rp 1.500<span>/lembar</span></div><div class="card-btns"><a href="global/fcwarna.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Fotocopy Warna">Pesan</button></div></div></article><article class="card" data-name="Scan" data-cat="scan" data-min="1000" data-keys="scan arsip administrasi"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><div class="card-body"><h3>Scan</h3><p>Hasil scan tajam, cocok untuk arsip dan kebutuhan administrasi.</p><div class="price"><small>mulai dari</small>Rp 1.000<span>/lembar</span></div><div class="card-btns"><a href="global/scan.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Scan">Pesan</button></div></div></article><article class="card" data-name="Jilid" data-cat="finishing" data-min="3000" data-keys="jilid mika softcover hardcover buffalo"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20"/></svg></div><div class="card-body"><h3>Jilid</h3><p>Melayani jilid mika, langsung, softcover, dan hardcover.</p><div class="price"><small>mulai dari</small>Rp 3.000<span>/buku</span></div><div class="card-btns"><a href="global/jilid.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Jilid">Pesan</button></div></div></article><article class="card" data-name="Laminating" data-cat="finishing" data-min="3500" data-keys="laminating glossy lapis"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="card-body"><h3>Laminating</h3><p>Laminating glossy untuk melindungi dokumen agar lebih awet.</p><div class="price"><small>mulai dari</small>Rp 3.500<span>/lembar</span></div><div class="card-btns"><a href="global/laminating.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Laminating">Pesan</button></div></div></article><article class="card" data-name="Cetak Foto" data-cat="foto" data-min="2000" data-keys="foto cetak pas foto"><div class="card-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><div class="card-body"><h3>Cetak Foto</h3><p>Cetak foto berbagai ukuran dengan hasil tajam dan warna cerah.</p><div class="price"><small>mulai dari</small>Rp 2.000<span>/lembar</span></div><div class="card-btns"><a href="global/foto.html" class="lihat-btn">Detail</a><button type="button" class="buy-btn" data-order="Cetak Foto">Pesan</button></div></div></article></div><p class="empty" id="svcEmpty" hidden>Layanan tidak ditemukan. Coba kata kunci lain.</p></section>
+
+<section id="pesan" class="order-section">
+
+  <h2>Pesan & Pembayaran</h2>
+
+  <p class="order-desc">
+    Lakukan pemesanan layanan Fotocopy Bunda dengan mudah.
+    Kami juga menerima pembayaran melalui QRIS untuk semua e-wallet dan mobile banking.
+  </p>
+
+  <div class="order-global full">
+
+    <button onclick="openOrder()">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg> Pesan Sekarang
+    </button>
+
+    <p class="qris-text">
+      Kami juga melayani pembayaran via
+      <strong>QRIS</strong>
+    </p>
+
+    <button class="qris-btn" onclick="toggleQR()">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Lihat QRIS
+    </button>
+
+    <div class="qris-box" id="qrisBox">
+
+      <img
+        src="asset/qriss.jpg"
+        alt="QRIS"
+        onclick="openQRFull()"
+      >
+
+      <p>
+        Klik QR untuk memperbesar lalu scan via e-wallet
+      </p>
+
+      <a
+        href="asset/qr.jpg"
+        download="qris-fotocopy-bunda.png"
+        class="download-btn">
+
+        Download QRIS
+
+      </a>
+
+    </div>
+
+    <div
+      class="qris-full"
+      id="qrisFull"
+      onclick="closeQRFull()">
+
+      <img src="asset/qr.jpg">
+
+    </div>
+
+  </div>
+
+
+
+<div class="order-overlay" id="orderOverlay">
+
+  <div class="order-box">
+
+    <form onsubmit="sendOrder(event)">
+
+      <h2>Form Pemesanan</h2>
+
+      <!-- NAMA -->
+      <input type="text" id="ordNama" placeholder="Nama">
+
+      <!-- DROPDOWN CUSTOM -->
+
+
+<label class="label">Pilih Layanan</label>
+
+<div class="layanan-select">
+
+  <div class="custom-select" onclick="toggleDropdown()">
+    <span id="selectedText">Pilih layanan</span>
+  </div>
+
+  <button type="button" onclick="addLayanan()">Tambah</button>
+
+</div>
+
+<div class="dropdown-list" id="dropdownList">
+  <div onclick="chooseLayanan('Fotocopy / Printcopy')">Fotocopy / Printcopy</div>
+  <div onclick="chooseLayanan('Print Warna')">Print Warna</div>
+  <div onclick="chooseLayanan('Fotocopy Warna')">Fotocopy Warna</div>
+  <div onclick="chooseLayanan('Scan')">Scan</div>
+  <div onclick="chooseLayanan('Jilid')">Jilid</div>
+  <div onclick="chooseLayanan('Laminating')">Laminating</div>
+  <div onclick="chooseLayanan('Cetak Foto')">Cetak Foto</div>
+</div>
+
+<!-- HASIL -->
+<div id="layananList" class="layanan-result"></div>
+<div id="orderCalc"></div>
+
+<input type="text" id="layananCustom" placeholder="Tambah layanan lain (opsional)">
+<!-- OPSI TAMBAHAN JILID -->
+<div id="jilidOptions" class="extra-option">
+
+  
+
+  <label class="label">Warna</label>
+
+  <input type="text" id="warnaJilid" placeholder="Contoh: Merah, Biru, Hitam">
+
+</div>
+      <!-- UKURAN -->
+      <select id="ordUkuran">
+        <option value="">Ukuran Kertas</option>
+        <option>A4</option>
+        <option>F4</option>
+      </select>
+      
+      <!-- JENIS -->      
+<label class="label">Jenis Kertas</label>
+
+<select id="jenisKertas" onchange="handleKertas()">
+  <option value="">Pilih jenis kertas</option>
+  <option>HVS</option>
+  <option>Buffalo</option>
+  <option>Photo Paper</option>
+  <option>Linen</option>
+</select>
+
+<!-- OPSI WARNA BUFFALO -->
+<div id="buffaloOptions" class="extra-option">
+  <label class="label">Warna Buffalo</label>
+  <input type="text" id="warnaBuffalo" placeholder="Contoh: Merah, Biru, Hitam">
+</div>
+      <!-- JUMLAH -->
+      <input type="number" id="ordJumlah" placeholder="Jumlah">
+
+      <!-- CATATAN -->
+      <textarea id="ordCatatan" placeholder="Catatan..."></textarea>
+
+      <!-- BUTTON -->
+      <button type="submit">Pesan via WhatsApp</button>
+
+    </form>
+
+    <!-- CLOSE -->
+    <span class="close" onclick="closeOrder()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+
+  </div>
+
+</div>
+</section>
+
+<!-- KONTAK -->
+<section class="contact" id="kontak"><h2>Kunjungi Toko Kami</h2><div class="contact-grid"><div class="c-info"><div class="c-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Alamat</b><p>Gg. Kelinci ruko no 1, Kartoharjo, Madiun</p></div></div><div class="c-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Telepon / WhatsApp</b><p><a href="tel:+6285176896476">+62 851-7689-6476</a></p></div></div><div class="c-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><b>Jam Buka</b><p>07:00 – 18:00</p><i class="open-badge" id="openBadge"></i></div></div><div class="c-btns"><a href="https://wa.me/6285176896476" class="wa-btn" target="_blank" rel="noopener">Chat WhatsApp</a><a href="https://maps.app.goo.gl/waVtEzjq2GRJeenv9" class="map-btn" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Buka di Maps</a></div></div><div class="c-map"><iframe src="https://www.google.com/maps?q=FOTO+COPY+BUNDA,+Jl.+Setia+Budi+Gg.+Kelinci+No.03,+Kanigoro,+Kartoharjo,+Madiun&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Lokasi Fotocopy Bunda"></iframe></div></div></section>
+
+<div id="toastModal" class="toast-modal">
+  <div class="toast-box">
+    <p>Jangan lupa kirim file kamu di WhatsApp ya!</p>
+    <button onclick="confirmWA()">OK</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Fotocopy Bunda</p>
+</footer>
+<script type="module" src="script/firebase.js"></script>
+<script type="module" src="script/auth.js"></script>
+
+<script src="script/script.js"></script>
+<script src="script/store.js"></script>
+</body>
+</html>
