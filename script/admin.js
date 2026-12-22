@@ -105,7 +105,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const img = new Image();
 
+      btn.disabled = true;
+
       img.onload = async () => {
+        try {
 
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
@@ -143,9 +146,15 @@ location.reload();
         modal.classList.remove("active");
         modalImg.src = "";
 
+        } catch (err) {
+          console.error("Upload error:", err);
+          alert("Upload gagal: " + err.message);
+          btn.disabled = false;
+        }
       };
 
       img.onerror = () => {
+        btn.disabled = false;
         alert("Gagal membaca gambar");
       };
 

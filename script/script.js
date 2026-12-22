@@ -6,36 +6,6 @@ function closeLogin() {
   document.getElementById("loginOverlay").style.display = "none";
 }
 
-// ===== FIREBASE LOGIN =====
-async function loginUser() {
-  const emailEl = document.getElementById("email");
-  const passEl = document.getElementById("password");
-
-  const email = emailEl.value.trim();
-  const password = passEl.value.trim();
-
-
-  // VALIDASI WAJIB
-  if (!email || !password) {
-    alert("Email dan password tidak boleh kosong!");
-    return;
-  }
-
-  try {
-    const userCred = await signInWithEmailAndPassword(auth, email, password);
-
-    console.log("LOGIN SUCCESS:", userCred.user);
-
-    closeLogin(); // kalau kamu punya popup close
-
-  } catch (err) {
-    console.log("ERROR LOGIN:", err.code, err.message);
-    alert("Login gagal: " + err.code);
-  }
-}
-
-// biar bisa dipanggil dari HTML
-window.loginUser = loginUser;
 window.openLogin = openLogin;
 window.closeLogin = closeLogin;
 
@@ -95,6 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("orderOverlay");
 
   if (overlay) {
+    // keluarkan dari section beranimasi supaya selalu tampil penuh di layar
+    document.body.appendChild(overlay);
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) {
         closeOrder();
@@ -195,8 +167,13 @@ window.addLayanan = addLayanan;
    HAPUS LAYANAN
 ========================= */
 function removeLayanan(index) {
-  layananArr.splice(index, 1);
+  const [removed] = layananArr.splice(index, 1);
+  if (removed === selectedTemp) {
+    selectedTemp = "";
+    document.getElementById("selectedText").innerText = "Pilih layanan";
+  }
   renderLayanan();
+  checkJilid();
 }
 
 window.removeLayanan = removeLayanan;
@@ -247,7 +224,8 @@ function sendOrder(e) {
   const custom = document.getElementById("layananCustom")?.value.trim() || "";
   const ukuran = document.getElementById("ordUkuran")?.value || "";
   const calc = window.StoreCalc ? window.StoreCalc.summary() : null;
-  const jumlah = calc ? (calc.items.length ? "ok" : "") : (document.getElementById("ordJumlah")?.value || "");
+  // jumlah bersifat opsional
+  const jumlah = custom ? (document.getElementById("ordJumlah")?.value || "") : "";
   const catatan = document.getElementById("ordCatatan")?.value.trim() || "";
 
   const jenisKertas = document.getElementById("jenisKertas")?.value || "";
@@ -259,9 +237,8 @@ function sendOrder(e) {
   let finalLayanan = [...layananArr];
   if (custom) finalLayanan.push(custom);
 
-  if (!nama) return alert("Nama wajib diisi!");
-  if (!finalLayanan.length) return alert("Pilih layanan dulu!");
-  if (!jumlah) return alert("Isi jumlah lembar/buku dulu!");
+  if (!nama) return notify("Nama wajib diisi ya.");
+  if (!finalLayanan.length) return notify("Pilih layanan dulu ya.");
 
   let text = `PESANAN PRINT\n\n`;
   text += `Nama: ${nama}\n`;
@@ -278,7 +255,9 @@ function sendOrder(e) {
     if (warnaJilid) text += `Warna Jilid: ${warnaJilid}\n`;
   }
 
-  text += calc ? `Rincian:\n${calc.text}\n` : `Jumlah: ${jumlah}\n`;
+  if (calc && calc.items.length) text += `Rincian:\n${calc.text}\n`;
+  if (jumlah) text += `Jumlah${custom ? " " + custom : ""}: ${jumlah}\n`;
+  if (!jumlah && !(calc && calc.items.length)) text += `Jumlah: menyusul\n`;
   text += `Catatan:\n${catatan || "-"}`;
 
   waURL = `https://wa.me/6285176896476?text=${encodeURIComponent(text)}`;
@@ -299,6 +278,13 @@ function confirmWA() {
 }
 
 window.sendOrder = sendOrder;
+
+// kolom "Jumlah" muncul kalau user menulis layanan lain
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "layananCustom") return;
+  const q = document.getElementById("ordJumlah");
+  if (q) q.style.display = e.target.value.trim() ? "block" : "none";
+});
 
 /* =========================
    RESET FORM
@@ -371,6 +357,7 @@ function resetOrderForm() {
   document.getElementById("layananCustom").value = "";
   document.getElementById("ordUkuran").value = "";
   document.getElementById("ordJumlah").value = "";
+  document.getElementById("ordJumlah").style.display = "";
   document.getElementById("ordCatatan").value = "";
 
   document.getElementById("jenisKertas").value = "";
@@ -381,6 +368,8 @@ function resetOrderForm() {
 
   // reset layanan
   layananArr = [];
+  selectedTemp = "";
+  document.getElementById("selectedText").innerText = "Pilih layanan";
   document.getElementById("layananList").innerHTML = "";
 
   // hide option
@@ -423,3 +412,52 @@ window.showLayanan = function(){
   });
 
 };
+
+/* Pop-up peringatan sesuai tema (pengganti alert bawaan browser) */
+function notify(pesan) {
+  const el = document.createElement("div");
+  el.className = "toast-modal";
+  el.style.display = "flex";
+  el.innerHTML = '<div class="toast-box" role="alertdialog"><p></p><button type="button">Oke</button></div>';
+  el.querySelector("p").textContent = pesan;
+  el.querySelector("button").onclick = () => el.remove();
+  document.body.appendChild(el);
+  el.querySelector("button").focus();
+}
+
+/* Pilihan (select) bertema, pengganti daftar polos bawaan HP */
+function pilihBertema(select) {
+  const el = document.createElement("div");
+  el.className = "toast-modal pick";
+  el.style.display = "flex";
+  el.innerHTML = '<div class="pick-box" role="listbox"></div>';
+  [...select.options].forEach((o) => {
+    if (o.disabled) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = o.textContent;
+    if (o.selected) b.className = "on";
+    b.onclick = () => {
+      select.value = o.value;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      el.remove();
+    };
+    el.firstChild.appendChild(b);
+  });
+  el.onclick = (e) => { if (e.target === el) el.remove(); };
+  document.body.appendChild(el);
+}
+
+window.addEventListener("load", () => {
+  document.querySelectorAll("select:not([multiple])").forEach((s) => {
+    const w = document.createElement("div");
+    w.className = "pick-wrap";
+    w.tabIndex = 0;
+    s.tabIndex = -1;
+    s.before(w);
+    w.appendChild(s);
+    w.onclick = (e) => { e.preventDefault(); pilihBertema(s); };
+    w.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pilihBertema(s); } };
+  });
+});

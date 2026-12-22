@@ -76,14 +76,6 @@ box.innerHTML = `
 
 };
 
-const toggle = document.querySelector(".toggle-contoh");
-const box = document.getElementById("contohBox");
-
-toggle.addEventListener("click", () => {
-box.classList.toggle("active");
-toggle.classList.toggle("active");
-});
-
 // LIGHTBOX SETUP
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = lightbox.querySelector("img");

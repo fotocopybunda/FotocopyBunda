@@ -25,6 +25,16 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Kritik & saran: siapa pun boleh mengirim, hanya admin yang boleh baca dan hapus
+    match /saran/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nama', 'pesan', 'createdAt'])
+        && request.resource.data.nama is string && request.resource.data.nama.size() <= 60
+        && request.resource.data.pesan is string && request.resource.data.pesan.size() > 0
+        && request.resource.data.pesan.size() <= 1000
+        && request.resource.data.createdAt is int;
+    }
+
     // Harga: semua orang boleh baca, hanya admin yang boleh ubah
     match /config/{docId} {
       allow read: if true;

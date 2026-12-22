@@ -30,7 +30,7 @@ window.StoreCalc={summary(){const r=summary(om?om.get():[]);return{items:r.items
 ready(()=>{
  const bar=$('.topbar');
  const pre=location.pathname.includes('/global/')?'../':'',path=location.pathname;
- const L=[['Beranda','index.html'],['Tentang','index.html#tentang'],['Tentang','index.html#tentang'],['Layanan','layanan.html'],['Hitung Biaya','index.html#estimator'],['Pesan','layanan.html#pesan'],['Tools PDF','index.html#tools'],['Kritik & Saran','index.html#kritik'],['Kontak','index.html#kontak']];
+ const L=[['Beranda','index.html'],['Tentang','index.html#tentang'],['Layanan','layanan.html'],['Hitung Biaya','index.html#estimator'],['Pesan','layanan.html#pesan'],['Tools PDF','index.html#tools'],['Kritik & Saran','index.html#kritik'],['Kontak','index.html#kontak']];
  const act=n=>(n==='Layanan'&&(path.endsWith('layanan.html')||path.includes('/global/')))||(n==='Beranda'&&!path.endsWith('layanan.html')&&!path.includes('/global/'));
  if(bar){const tl=$('.topbar-left');const nav=document.createElement('nav');nav.className='top-nav';
   nav.innerHTML=[['Beranda','index.html'],['Tentang','index.html#tentang'],['Layanan','layanan.html'],['Hitung Biaya','index.html#estimator'],['Kontak','index.html#kontak']].map(([n,h])=>`<a href="${pre}${h}" class="${act(n)?'cur':''}">${n}</a>`).join('');tl.after(nav)}
